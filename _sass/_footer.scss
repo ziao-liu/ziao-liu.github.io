@@ -24,9 +24,30 @@ footer {
   .container {
     display: flex;
     flex-direction: row;
-    flex-wrap: nowrap;
+    flex-wrap: wrap;
+    column-gap: 1rem;
     align-items: center;
     justify-content: space-between;
+
+    @include media-query($on-laptop) {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      row-gap: 0.3rem;
+
+      .footer-col {
+        padding: 0;
+      }
+
+      .visitor-globe {
+        grid-column: 2;
+        grid-row: 1 / 4;
+      }
+    }
+
+    @include media-query(350px) {
+      display: flex;
+      flex-direction: column;
+    }
   }
 
   .footer-col {
@@ -40,25 +61,33 @@ footer {
     }
   }
 
-  .clustrmaps {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    width: 120px;
-    height: 80px;
-    
-    #clstr_globe {
-      display: block !important;
+  .visitor-globe {
+    position: relative;
+    flex: 0 0 auto;
+    width: 100px;
+    text-align: center;
+    font-size: 0.85rem;
+
+    > a {
+      display: block;
+      padding-top: 6px;
     }
-    
-    // ClustrMaps 自动生成的元素
-    iframe,
-    canvas,
-    [id^="clstr"] {
-      display: block !important;
-      max-width: 120px;
-      max-height: 80px;
+
+    > a img {
+      display: block;
+      margin: 0 auto 16px;
+    }
+
+    // The provider creates a hidden globe before its animation is ready.
+    // Layer it over the local link so incomplete loads never leave a gap.
+    #visitor-widget {
+      position: absolute;
+      inset: 0 0 auto;
+      pointer-events: none;
+
+      a {
+        pointer-events: auto;
+      }
     }
   }
 }

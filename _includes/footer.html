@@ -13,8 +13,14 @@
       >
     </div>
     <div class="footer-col">{{ site.description }}</div>
-    <div class="footer-col clustrmaps">
-      <script type="text/javascript" id="clstr_globe" src="https://clustrmaps.com/globe.js?d=bV9mh9aUOFRkNT1-bmByHbZURREPyTAwd3HY1DmZn4c"></script>
+    <div class="visitor-globe">
+      <div id="visitor-widget" data-site="{{ site.production_url }}"
+           data-src="https://mapmyvisitors.com/globe.js?d=sq87ZwexYIwNRnYr-k0P4QS8j7uidWok4JnGdjKVNRo"></div>
+      <a href="https://mapmyvisitors.com/web/1ca6w" target="_blank" rel="noopener noreferrer">
+        <img src="{{ '/images/visitor-globe.svg' | relative_url }}" width="88" height="88" loading="lazy" alt="">
+        Visitor stats
+      </a>
     </div>
   </div>
+  <script defer src="{{ '/assets/visitor-globe.js' | relative_url }}"></script>
 </footer>
