@@ -65,17 +65,14 @@ footer {
     position: relative;
     flex: 0 0 auto;
     width: 100px;
-    text-align: center;
-    font-size: 0.85rem;
 
     > a {
       display: block;
-      padding-top: 6px;
+      padding: 6px;
     }
 
     > a img {
       display: block;
-      margin: 0 auto 16px;
     }
 
     // The provider creates a hidden globe before its animation is ready.
